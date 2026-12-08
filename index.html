@@ -8,13 +8,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Family To Do">
-<meta name="theme-color" content="#fff7ef">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23e59b9a'/><path d='M32 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z' fill='%23701316'/></svg>">
+<meta name="theme-color" content="#1F2A56">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231F2A56'/><path d='M32 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z' fill='%23F0D58A'/></svg>">
 <style>
-/* ---------- colors: change them here, not on single rules. One warm set, as in the family's own template. ---------- */
+/* ---------- colors: change them here, not on single rules. A storybook: parchment and ink, burgundy and gold, a midnight-blue cover. ---------- */
 :root{
-  --bg:#fff7ef; --head:#e59b9a; --main:#fae4df; --ink:#45211d; --muted:#68453b;
-  --maroon:#701316; --line:#c99684; --olive:#42451a; --gold:#d9a441; --ok:#3f7a3a;
+  --bg:#FFFBEC; --head:#F9EFCF; --main:#F9EFCF; --ink:#3A2817; --muted:#6B5237;
+  --maroon:#7B1E2B; --line:#D2BD8C; --olive:#2F5B46; --gold:#C39428; --gold2:#F0D58A; --ok:#3f7a3a;
+  --cover:#1F2A56; --cover2:#131A3A;
+  --orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z' fill='%23C39428'/%3E%3C/svg%3E");
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -127,6 +129,60 @@ textarea{width:100%;min-height:96px;margin-top:10px;font-size:16px}
 @media (max-width:450px){ .head,.body{padding:16px} .title h1{font-size:26px} .when{font-size:1.2rem} .two{grid-template-columns:1fr 90px} }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition:none!important;animation:none!important} .bit{display:none} }
 @media print{ .topbar,.datebar,.days,form.add,.more,.ed,details.card,.veil,.syncwarn,.bit{display:none!important} .head,.body{background:#fff;border-radius:0} }
+
+/* ---------- the storybook: a gilded page inside a midnight-blue cover ---------- */
+body{background:var(--cover2)}
+body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background:radial-gradient(circle at 20% 12%,rgba(240,213,138,.55) 0 1px,transparent 1.6px) 0 0/170px 170px,radial-gradient(circle at 70% 34%,rgba(240,213,138,.4) 0 1px,transparent 1.6px) 0 0/230px 230px,radial-gradient(circle at 42% 78%,rgba(240,213,138,.35) 0 1.2px,transparent 1.8px) 0 0/290px 290px,linear-gradient(var(--cover),var(--cover2))}
+h1,h2,.tale,.fin{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
+.sync{color:#E9DFC2}
+.home{border-color:var(--gold)}
+.book{position:relative;padding:8px;border:2px solid var(--gold);border-radius:18px;background:var(--main);box-shadow:inset 0 0 0 4px var(--main),inset 0 0 0 5px rgba(195,148,40,.7),inset 16px 0 18px -16px rgba(58,40,23,.4),0 3px 0 #EADBB0,0 6px 0 #D9C795,0 9px 0 #C9B57F,0 18px 28px rgba(0,0,0,.5)}
+.book::before{content:"";position:absolute;top:11px;right:11px;bottom:11px;left:11px;pointer-events:none;background:var(--orn) left top/18px no-repeat,var(--orn) right top/18px no-repeat,var(--orn) left bottom/18px no-repeat,var(--orn) right bottom/18px no-repeat}
+.book::after{content:"";position:absolute;top:-7px;right:26px;width:20px;height:58px;pointer-events:none;background:linear-gradient(90deg,#8E2434,#B4364A 45%,#7B1E2B);-webkit-clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
+.head{padding:22px 12px 6px;background:none;border-radius:0;border-bottom:0}
+.vig{display:block;width:100%;height:clamp(100px,31vw,160px);border:3px solid var(--gold);border-radius:50% 50% 12px 12px/66% 66% 12px 12px;box-shadow:0 0 0 2px var(--main),0 0 0 3px rgba(195,148,40,.65)}
+.title{flex-direction:column;align-items:center;justify-content:center;gap:2px;margin-top:14px;text-align:center}
+.title h1{font-size:34px;font-style:italic;text-shadow:0 1px 0 var(--gold2)}
+.title h1::after,.fin::after{content:"";display:block;width:190px;max-width:100%;height:14px;margin:6px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 14'%3E%3Cpath d='M4 7h66c8 0 9-5 13-5s5 5 7 5M186 7h-66c-8 0-9-5-13-5s-5 5-7 5' fill='none' stroke='%23C39428' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M95 2.500l3.5 4.5-3.5 4.500L91.5 7z' fill='%23C39428'/%3E%3C/svg%3E") center/contain no-repeat}
+.datebar{justify-content:center}
+.week button{border-radius:10px 10px 4px 4px}
+.week .sel{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold2)}
+.when{text-align:center;font-style:italic}
+.bar{height:14px;border-color:var(--gold)}
+.fill{background:linear-gradient(90deg,var(--maroon),#B4364A)}
+.prog.all .fill{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold),var(--gold2));background-size:300% 100%;animation:shine 3s linear infinite}
+.body{padding:8px 14px 16px;background:none;border-radius:0}
+.card h2{font-variant:small-caps;letter-spacing:.08em;font-size:1.2rem;color:var(--olive)}
+.tale{margin:10px 0 6px;min-height:3.4em;font-size:1.08rem;line-height:1.5}
+.tale::first-letter{float:left;margin:4px 10px 0 0;padding:7px 9px 5px;font-size:2.7em;line-height:.82;font-weight:700;color:#FFF6D8;background:var(--maroon);border:2px solid var(--gold);border-radius:6px;box-shadow:inset 0 0 0 2px var(--maroon),inset 0 0 0 3px var(--gold2)}
+ul.list{clear:both}
+.row{border-bottom:1px dashed var(--line)}
+.chk input{border-color:var(--gold);border-radius:50%;box-shadow:0 0 0 2px var(--main),0 0 0 3px var(--line)}
+.row.done .name{text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.note{font-style:italic}
+.bit{z-index:50}
+
+/* the last page: shown when the last box of the day is ticked on this device */
+.end{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(19,26,58,.84)}
+.leaf{width:min(100%,360px);padding:28px 22px 22px;text-align:center;border:2px solid var(--gold);border-radius:16px;background:var(--main);box-shadow:inset 0 0 0 4px var(--main),inset 0 0 0 5px rgba(195,148,40,.7),0 20px 40px rgba(0,0,0,.5);animation:rise .6s cubic-bezier(.2,1.3,.4,1) both}
+.fin{margin:0;font-size:3.2rem;font-style:italic;font-weight:700;line-height:1;color:var(--maroon);text-shadow:0 2px 0 var(--gold2)}
+.leaf p+p{margin:14px 0 18px}
+.tw circle{animation:twinkle 3s ease-in-out infinite}
+.tw circle:nth-child(2n){animation-delay:-1.2s}
+.tw circle:nth-child(3n){animation-delay:-2.1s}
+.fly circle{animation:twinkle 2.2s ease-in-out infinite}
+.fly circle:nth-child(2n){animation-delay:-1s}
+.smoke{animation:puff 4s ease-in-out infinite}
+.shoot{opacity:0}
+.alldone .shoot{animation:shoot 3.6s ease-in infinite}
+@keyframes rise{from{transform:translateY(24px) scale(.9);opacity:0}}
+@keyframes shine{to{background-position:-300% 0}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes puff{0%,100%{opacity:.25;transform:translateY(2px)}50%{opacity:.85;transform:translateY(-2px)}}
+@keyframes shoot{0%{opacity:0;transform:translate(-40px,-14px)}8%{opacity:1}30%,100%{opacity:0;transform:translate(120px,42px)}}
+@media (max-width:450px){ .head{padding:20px 8px 4px} .body{padding:6px 10px 14px} .title h1{font-size:29px} }
+@media (prefers-reduced-motion:reduce){ .tw circle,.fly circle,.smoke,.shoot,.leaf,.prog.all .fill,.alldone .star{animation:none!important} }
+@media print{ body::before,.book::after,.vig,.end{display:none!important} .book{border:0;box-shadow:none} }
 </style>
 </head>
 <body>
@@ -139,7 +195,26 @@ textarea{width:100%;min-height:96px;margin-top:10px;font-size:16px}
   </div>
   <div class="syncwarn" id="sync-warn" role="status" hidden>This device cannot reach the shared list right now. Changes made here are kept on this device and are sent as soon as it can.</div>
   <div class="warn" id="warn" hidden></div>
+  <div class="book">
   <header class="head">
+    <svg class="vig" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="v-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2A56"/><stop offset=".55" stop-color="#5B4A8A"/><stop offset="1" stop-color="#F0B27A"/></linearGradient>
+        <mask id="v-moon"><rect width="320" height="120" fill="#fff"/><circle cx="262" cy="26" r="12"/></mask>
+      </defs>
+      <rect width="320" height="120" fill="url(#v-sky)"/>
+      <g class="tw" fill="#FFF3C4"><circle cx="34" cy="26" r="1.2"/><circle cx="72" cy="42" r=".9"/><circle cx="112" cy="18" r="1.3"/><circle cx="150" cy="34" r=".8"/><circle cx="196" cy="22" r="1.1"/><circle cx="224" cy="48" r=".8"/><circle cx="296" cy="38" r="1.2"/><circle cx="130" cy="52" r=".9"/></g>
+      <path class="shoot" d="M70 20l34 12" stroke="#FFF3C4" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="254" cy="31" r="14" fill="#FFE9A8" mask="url(#v-moon)"/>
+      <path fill="#3F6B63" d="M0 92q50-34 110-14t110-6 100 4v44H0z"/>
+      <path fill="#2F5B46" d="M0 104q60-28 130-10t190-12v38H0z"/>
+      <!-- a cottage with a light on, and the path up to it -->
+      <path fill="none" stroke="#E9D9A8" stroke-opacity=".75" stroke-width="3" stroke-linecap="round" d="M213 98q-10 8-42 9t-64 13"/>
+      <path fill="#F3E2B8" d="M196 97V82h24v15z"/><path fill="#7B1E2B" d="M193 83l15-11 15 11zM214 71h3.500v7H214z"/><path fill="#FFD36B" d="M200.5 86h5.500v5.500h-5.500z"/><path fill="#5A3B22" d="M211 87.500h5V97h-5z"/>
+      <path class="smoke" fill="none" stroke="#E9DFC2" stroke-width="1.5" stroke-linecap="round" d="M215.7 69q-3-4 0-8t0-8"/>
+      <path fill="#234536" d="M38 102l9-27 9 27zM53 104l7-20 7 20zM266 99l8-25 8 25zM283 101l6-18 6 18z"/>
+      <g class="fly" fill="#FFE27A"><circle cx="96" cy="92" r="1.4"/><circle cx="142" cy="101" r="1.2"/><circle cx="170" cy="88" r="1.3"/><circle cx="246" cy="106" r="1.2"/></g>
+    </svg>
     <div class="title"><h1>Family To Do <span class="star" aria-hidden="true">✦</span></h1><small id="ver"></small></div>
     <div class="datebar">
       <button type="button" id="today">Today</button>
@@ -160,10 +235,11 @@ textarea{width:100%;min-height:96px;margin-top:10px;font-size:16px}
   <main class="body">
     <section class="card" id="sec-p">
       <h2>Top priorities<span class="count" id="count-p"></span></h2>
-      <p class="note">Unchecked priorities carry forward until completed.</p>
+      <p class="tale" id="tale"></p>
       <ul class="list" id="list-p"></ul>
       <p class="empty" id="empty-p" hidden></p>
       <p class="note" id="note-p" hidden></p>
+      <p class="note">Unchecked priorities carry forward until completed.</p>
       <form class="add" id="add-p" autocomplete="off">
         <label class="sr" for="p-title">New priority</label>
         <input type="text" id="p-title" maxlength="200" placeholder="Add a priority" enterkeyhint="done">
@@ -214,6 +290,7 @@ textarea{width:100%;min-height:96px;margin-top:10px;font-size:16px}
     </details>
     <p class="foot" id="foot"></p>
   </main>
+  </div>
 </div>
 
 <div class="veil" id="veil" hidden>
@@ -250,11 +327,18 @@ textarea{width:100%;min-height:96px;margin-top:10px;font-size:16px}
   </form>
 </div>
 
+<div class="end" id="end" role="dialog" aria-modal="true" aria-labelledby="end-h" hidden>
+  <div class="leaf">
+    <p class="fin" id="end-h">The End</p>
+    <p id="end-say"></p>
+    <button type="button" class="btn" id="end-close">Close the book</button>
+  </div>
+</div>
 <script>
 (function () {
   'use strict';
   // Raise this on every publish (the date, then a counter). It shows at the foot of the page.
-  var VERSION = '2026.12.08.1';
+  var VERSION = '2026.12.08.2';
   var APP = 'family-to-do';
   var KEY = 'family:data';             // where the list is kept in this browser
   var ZONE = 'America/New_York';      // the calendar the planner lives by, wherever the phone is
@@ -390,9 +474,10 @@ textarea{width:100%;min-height:96px;margin-top:10px;font-size:16px}
   // ---------- drawing ----------
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var keepFocus = null;      // which checkbox to put the keyboard back on after a redraw
-  // ---------- the score: a bar and a percent for the day, and little stars for every tick ----------
-  var COLORS = ['#701316', '#d9a441', '#e59b9a', '#42451a'];
+  // ---------- the score: a bar and a percent for the day, the day told as a tale, and little stars for every tick ----------
+  var COLORS = ['#7B1E2B', '#C39428', '#F0D58A', '#2F5B46'];
   var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var lastTick = 0, wasAll = false;                            // when a box was last ticked on this device; whether the day was already finished
   function score(got, total) {
     var all = total > 0 && got === total;
     var pct = all ? 100 : got ? Math.max(1, Math.floor(100 * got / total)) : 0;       // 100 only when every box is ticked
@@ -400,8 +485,29 @@ textarea{width:100%;min-height:96px;margin-top:10px;font-size:16px}
     $('#prog-text').textContent = total ? (all ? 'All ' + total + ' done ✦' : got + ' of ' + total + ' done') : 'Nothing for this day';
     $('#pct').textContent = total ? pct + '%' : '';
     $('#prog').classList.toggle('all', all);
-    document.body.classList.toggle('alldone', all);                                   // the star in the title twirls
+    document.body.classList.toggle('alldone', all);                                   // the star in the title twirls, and a shooting star crosses the picture
+    tale(got, total, all);
+    var fresh = lastTick && Date.now() - lastTick < 2500; lastTick = 0;               // a tick counts once, for the redraw it caused
+    if (all && !wasAll && fresh) theEnd(total);                                       // only for a last tick made here, never for one that arrives from another device
+    wasAll = all;
   }
+  // the day, told the way a story starts
+  function tale(got, total, all) {
+    var wd = fmt(view, {weekday: 'long'}), ahead = view > today, things = total === 1 ? 'one thing' : total + ' things';
+    var start = ahead ? 'One day soon, on a ' + wd + ', ' : 'Once upon a ' + wd + ', ';
+    $('#tale').textContent = !total ? start + (ahead ? 'the page is still blank.' : 'the page was blank. Nothing to do.')
+      : start + 'there ' + (ahead ? 'will be ' : total === 1 ? 'was ' : 'were ') + things + ' to do'
+        + (all ? ', and every one got done. The End.' : ahead ? '.' : got ? '. ' + got + ' done so far, ' + (total - got) + ' to go.' : '. The tale begins with the first tick.');
+  }
+  function theEnd(total) {
+    $('#end-say').textContent = (total === 1 ? 'The one thing on today’s page is done.' : 'All ' + total + ' things on today’s page are done.') + ' Until the next chapter.';
+    $('#end').hidden = false; setTimeout(function () { $('#end-close').focus(); }, 60);         // after the list has put its own focus back
+    if (!calm) for (var i = 0; i < 6; i++) setTimeout(function () { burst(30 + Math.random() * (window.innerWidth - 60), 60 + Math.random() * window.innerHeight * 0.5); }, 150 + i * 240);
+  }
+  function closeEnd() { $('#end').hidden = true; }
+  $('#end-close').addEventListener('click', closeEnd);
+  $('#end').addEventListener('click', function (e) { if (e.target === this) closeEnd(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#end').hidden) closeEnd(); });
   function burst(x, y) {                                       // stars fly out of a box when it is ticked
     if (calm) return;
     for (var i = 0; i < 10; i++) (function (s) {
@@ -414,8 +520,9 @@ textarea{width:100%;min-height:96px;margin-top:10px;font-size:16px}
   // heard on the way down, before the list is redrawn, while the box is still where the finger was
   document.addEventListener('change', function (e) {
     var t = e.target;
-    if (t && t.matches && t.matches('.chk input') && t.checked) { var r = t.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
+    if (t && t.matches && t.matches('.chk input') && t.checked) { lastTick = Date.now(); var r = t.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
   }, true);
+
   function render() {
     var it = itemsFor(view), D = view;
     $('#date').value = D;
