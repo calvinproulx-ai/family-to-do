@@ -19,6 +19,7 @@ Open the page on any phone or computer. The list appears by itself: there is not
 - A repeating chore that was missed waits as one row, however long it has waited. Tick it and it is caught up, then it comes back on its usual day.
 - "Today", the date, the arrows and the five-day strip move between days.
 - The bar shows how much of the day is done, and the sentence under "Top priorities" tells the day as a tale. Every tick throws a few stars. Tick the last one and the book shows its last page: "The End".
+- In the picture at the top, a fox with a lantern walks home along the path as the day gets done, and the path lights up behind it. It gets home when everything is ticked. Once the picture has scrolled away, a small strip at the top of the screen shows the same walk.
 
 ## Where the list is kept
 
