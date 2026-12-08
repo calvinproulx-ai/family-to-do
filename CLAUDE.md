@@ -18,7 +18,7 @@ This repository is public and so is the page. The list itself is **not** in thes
 Two people, each with their own AI assistant, publish to the family's repositories from one shared GitHub account.
 
 1. **Start from the newest copy.** Pull or re-read `main` before every change and read the last few commit messages. Check that `main` has not moved right before you commit.
-2. **Raise `VERSION`** near the top of the script in `index.html` on every publish (the date, then a counter: `2026.12.08.3`) and put it in the commit message. The page shows it beside the title and at the foot.
+2. **Raise `VERSION`** near the top of the script in `index.html` on every publish (the date, then a counter: `2026.12.08.4`) and put it in the commit message. The page shows it beside the title and at the foot.
 3. **Update this file in the same commit** when you change a rule, the saved format, the sync or the look.
 4. **Say what you changed** in the commit message, in plain words.
 5. **Never try things out on the live page.** It is connected to the real list: a tick there is a real tick on every device. Test a copy in which requests to `script.google.com` are blocked or answered by a stand-in.
@@ -99,15 +99,26 @@ Every browser keeps a working copy, and the Sheet holds the shared one: one row 
 A storybook of our own (since 2026.12.08.2): the page is an open book lying on a midnight-blue cover sprinkled with stars. Parchment, ink, burgundy and gold; a red ribbon bookmark; a gold star in each corner. One set of colors only. Headings use the device's book typeface (Iowan Old Style, Palatino or Georgia); nothing is loaded from other sites.
 
 - Colors are CSS variables at the top of the style block (`--bg`, `--main`, `--ink`, `--muted`, `--maroon`, `--line`, `--olive`, `--gold`, `--gold2`, `--cover`, `--cover2`). Change colors there, not on single rules. Keep text contrast at 4.5:1 or better.
-- `.book` wraps the header and the list. At the top is the chapter picture (`svg.vig`): a night sky with a crescent moon, hills, pines, a cottage with a light on and a path to its door. Stars twinkle, fireflies blink and smoke drifts; when the day is finished a shooting star crosses it.
+- `.book` wraps the header and the list. At the top is the chapter picture (`svg.vig`): a night sky with a crescent moon, hills, pines, a cottage with a light on and a path to its door, and **a fox with a lantern** that walks that path as the day gets done (see "What moves").
 - Under the title: a "Today" button, the date, and a strip of five days (the day before the one being looked at, that day, and the three after). A dot on a day still to come means something is already set for it.
 - **The tale** (`#tale`, written by `tale()`): one sentence that tells the day, with a big illuminated first letter. "Once upon a Tuesday, there were 5 things to do. 2 done so far, 3 to go." A day still to come starts "One day soon, on a Friday". A finished day ends "and every one got done. The End."
 - Rows are a round tick box with the words beside it (click either to tick) and a small "Edit" button that opens the sheet for changing, skipping, stopping or deleting.
 - Tick boxes are 24px inside a row at least 46px tall. Keep every tap target at least 44px tall, except the small Edit buttons.
 - **Everything here is our own drawing and our own words.** The family loves the big animation studios' films, and the brief was "magic". Even so: no characters, castles, logos, lettering, names or phrases from any company's films or parks, and nothing drawn to look like them. Draw something new instead.
-- `prefers-reduced-motion` turns all movement off. Keep it that way for anything new that moves.
+- `prefers-reduced-motion` turns all movement off: the style sheet stops every animation, and the script checks `calm` before it moves anything itself. Keep it that way for anything new that moves.
 - The "Family HQ" button (`a.home`) stays at the top left and the sync pill at the top right, on the cover.
 - Check at 320px wide and up, and on a wide screen. Nothing should scroll sideways.
+
+## What moves (since 2026.12.08.3, when the family asked for more animation)
+
+- **The fox's walk.** `walk(to, home)` moves the fox (`#fox`) along the path (`#trail`) to the share of the day that is done: the start of the path at nothing done, the cottage door at everything done. The path lights up behind it (`#lit`). Unticking walks it back, facing the other way. When the day is done, or the day is blank, the picture gets the class `arrived`: the fox hops, the door and window glow, and shooting stars cross the sky. Don't name that class `home`: `.home` is the Family HQ button's style.
+- **The small strip** (`#mini`). Once the picture has scrolled out of sight, a strip at the top of the screen shows the same walk small: the count, a dotted line, the fox and the cottage. It never shows on a blank day.
+- **In the picture, all the time:** stars twinkle, the moon's glow breathes, two clouds drift, fireflies wander, the window flickers, smoke puffs from the chimney, the pines lean, and now and then a shooting star.
+- **The book:** it rises into place when the page opens and the rows come in one after another (`body.opening`); the ribbon sways and the corner stars glint; the cover's stars twinkle.
+- **Turning the page:** changing the day swings the list in like a leaf of the book, forward or back (`body.turning`, with `prev` for an earlier day), and the date and the tale are inked in.
+- **A tick:** stars fly from the box, the box stamps, the line is struck through from left to right and the row glows (`.row.just`), the percent pops, and a star rides the tip of the bar while the day is under way (`#prog.going`). Rows that change places glide there (`glide()`), and the page itself stays where it is: the keyboard focus follows the row without scrolling.
+- **The last page:** "The End" arrives a letter at a time and stars fall behind the card.
+- Everything that moves is transform or opacity, so phones keep up. The picture's lower two thirds are what a wide screen shows, so the path stays below the middle.
 
 ## The score
 
@@ -117,6 +128,7 @@ A storybook of our own (since 2026.12.08.2): the page is an open book lying on a
 - **The words** (`#prog-text`): "2 of 5 done", then "All 5 done ✦", or "Nothing for this day". **The percent** (`#pct`) is rounded down, so it says 100% only when every box is ticked.
 - **The tale** is rewritten on every redraw (see above).
 - **Stars** fly out of a box when it is ticked (`burst()`), and when the whole day is done the star in the title twirls (`body.alldone`).
+- **The fox** stands at the same share of its path as the bar (see "What moves").
 - **The last page** (`#end`, opened by `theEnd()`): when the last box of the day is ticked on this device, a parchment card says "The End" with how many things were done, and stars burst around it. "Close the book", a tap outside it or Escape closes it. It shows only for a tick made on this device: a page that opens on a finished day, or a last tick that arrives from another device, finishes the day without it. A tick is counted once, for the redraw it caused (`lastTick`).
 - The Family HQ shows this list's score on its tile and works it out by the same rules (`dayScore()` there, with the waits-once rule). If the rules for what shows on a day change here, change them there too.
 
@@ -133,7 +145,8 @@ Use a made-up list and a stand-in for the web app. With today set to a known day
 7. With the stand-in off: the tick stays, the pill says "Not synced", a reload keeps the tick, and it is sent when the stand-in is back. No pop-up at any point.
 8. Set the computer to another time zone: "today" is still New York's date.
 9. No errors in the console, and no request to any site except the web app.
-10. Tick boxes one at a time: the words, the percent, the bar and the tale follow. The last tick opens "The End"; reloading the page on the finished day does not.
+10. Tick boxes one at a time: the words, the percent, the bar, the tale and the fox follow. The last tick brings the fox home and opens "The End"; reloading the page on the finished day does not open it.
+11. With a long list, scroll down and tick a box: the page does not jump, and the small strip at the top counts it. With motion turned off in the device's settings, nothing moves and everything is still in the right place.
 
 ## Don'ts
 
