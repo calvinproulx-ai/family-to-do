@@ -1,8 +1,8 @@
 # Family To Do — notes for any AI or person working on it
 
-Family To Do is the household's shared list: top priorities and repeating chores, a five-day strip for moving between days, and a bar that fills as the day gets done. It is one page, published with GitHub Pages at `https://calvinproulx-ai.github.io/family-to-do/`. The Family HQ home page (`https://calvinproulx-ai.github.io/family-hq/`) has a card that opens it, and the "Family HQ" button at the top of this page goes back.
+Family To Do is the household's shared list: top priorities and repeating chores, a five-day strip for moving between days, and a storybook look in which each day is told as a tale that ends with "The End" when everything is done. It is one page, published with GitHub Pages at `https://calvinproulx-ai.github.io/family-to-do/`. The Family HQ home page (`https://calvinproulx-ai.github.io/family-hq/`) has a card that opens it, and the "Family HQ" button at the top of this page goes back.
 
-It was built on 8 December 2026 from the family's own template ("Family To Do": a rose header, a cream page, maroon accents, one "Top priorities" list) on the planner engine of the family's Thermo To Do page (repository `thermo-to-do`), so the family's three lists work the same way. It replaced the task lists that used to sit on the Family HQ page.
+It was built on 8 December 2026 from the family's own template ("Family To Do": a rose header, a cream page, maroon accents, one "Top priorities" list) on the planner engine of the family's Thermo To Do page (repository `thermo-to-do`), so the family's three lists work the same way. It replaced the task lists that used to sit on the Family HQ page. Later the same day (version 2026.12.08.2) the family asked for a big, magical look, and it became a storybook.
 
 The file is named `CLAUDE.md` so it matches the family's other repositories. It is the guide for every assistant, whichever one you are, and `AGENTS.md` points here. Read all of it before changing anything.
 
@@ -96,25 +96,29 @@ Every browser keeps a working copy, and the Sheet holds the shared one: one row 
 
 ## Look and feel
 
-The family's template, kept as it was drawn: a dusty rose header, a cream page, a blush panel, maroon buttons and tick marks, an olive "Today", and Georgia for the headings. One light set of colors only. It is the calm one of the three lists on purpose; the loud ones are Tay To Do and Thermo To Do.
+A storybook of our own (since 2026.12.08.2): the page is an open book lying on a midnight-blue cover sprinkled with stars. Parchment, ink, burgundy and gold; a red ribbon bookmark; a gold star in each corner. One set of colors only. Headings use the device's book typeface (Iowan Old Style, Palatino or Georgia); nothing is loaded from other sites.
 
-- Colors are CSS variables at the top of the style block (`--bg`, `--head`, `--main`, `--ink`, `--muted`, `--maroon`, `--line`, `--olive`, `--gold`). Change colors there, not on single rules. Keep text contrast at 4.5:1 or better.
-- The header has the title with a small star and the version, a "Today" button, the date, and a strip of five days: the day before the one being looked at, that day, and the three after. A dot on a day still to come means something is already set for it.
-- Rows are a tick box with the words beside it (click either to tick) and a small "Edit" button that opens the sheet for changing, skipping, stopping or deleting.
+- Colors are CSS variables at the top of the style block (`--bg`, `--main`, `--ink`, `--muted`, `--maroon`, `--line`, `--olive`, `--gold`, `--gold2`, `--cover`, `--cover2`). Change colors there, not on single rules. Keep text contrast at 4.5:1 or better.
+- `.book` wraps the header and the list. At the top is the chapter picture (`svg.vig`): a night sky with a crescent moon, hills, pines, a cottage with a light on and a path to its door. Stars twinkle, fireflies blink and smoke drifts; when the day is finished a shooting star crosses it.
+- Under the title: a "Today" button, the date, and a strip of five days (the day before the one being looked at, that day, and the three after). A dot on a day still to come means something is already set for it.
+- **The tale** (`#tale`, written by `tale()`): one sentence that tells the day, with a big illuminated first letter. "Once upon a Tuesday, there were 5 things to do. 2 done so far, 3 to go." A day still to come starts "One day soon, on a Friday". A finished day ends "and every one got done. The End."
+- Rows are a round tick box with the words beside it (click either to tick) and a small "Edit" button that opens the sheet for changing, skipping, stopping or deleting.
 - Tick boxes are 24px inside a row at least 46px tall. Keep every tap target at least 44px tall, except the small Edit buttons.
-- Every drawing is a plain shape of our own. Do not add logos or artwork from any company.
+- **Everything here is our own drawing and our own words.** The family loves the big animation studios' films, and the brief was "magic". Even so: no characters, castles, logos, lettering, names or phrases from any company's films or parks, and nothing drawn to look like them. Draw something new instead.
 - `prefers-reduced-motion` turns all movement off. Keep it that way for anything new that moves.
-- The "Family HQ" button (`a.home`) stays at the top left and the sync pill at the top right.
+- The "Family HQ" button (`a.home`) stays at the top left and the sync pill at the top right, on the cover.
 - Check at 320px wide and up, and on a wide screen. Nothing should scroll sideways.
 
 ## The score
 
 `score(got, total)` is called by `render()` with the boxes ticked and the boxes in all on the day being looked at.
 
-- **The bar** (`#fill`) fills with the share that is done, and runs from maroon to gold when everything is (`#prog.all`).
+- **The bar** (`#fill`) fills with the share that is done, in burgundy, and turns to moving gold when everything is (`#prog.all`).
 - **The words** (`#prog-text`): "2 of 5 done", then "All 5 done ✦", or "Nothing for this day". **The percent** (`#pct`) is rounded down, so it says 100% only when every box is ticked.
+- **The tale** is rewritten on every redraw (see above).
 - **Stars** fly out of a box when it is ticked (`burst()`), and when the whole day is done the star in the title twirls (`body.alldone`).
-- There is no full-screen party and no prizes here. If the family asks for more, Thermo To Do's `score()` shows how the bigger version is built.
+- **The last page** (`#end`, opened by `theEnd()`): when the last box of the day is ticked on this device, a parchment card says "The End" with how many things were done, and stars burst around it. "Close the book", a tap outside it or Escape closes it. It shows only for a tick made on this device: a page that opens on a finished day, or a last tick that arrives from another device, finishes the day without it. A tick is counted once, for the redraw it caused (`lastTick`).
+- The Family HQ shows this list's score on its tile and works it out by the same rules (`dayScore()` there, with the waits-once rule). If the rules for what shows on a day change here, change them there too.
 
 ## Check before publishing
 
@@ -129,7 +133,7 @@ Use a made-up list and a stand-in for the web app. With today set to a known day
 7. With the stand-in off: the tick stays, the pill says "Not synced", a reload keeps the tick, and it is sent when the stand-in is back. No pop-up at any point.
 8. Set the computer to another time zone: "today" is still New York's date.
 9. No errors in the console, and no request to any site except the web app.
-10. Tick boxes one at a time: the words, the percent and the bar follow, and the last tick turns the end of the bar gold and sets the title's star turning.
+10. Tick boxes one at a time: the words, the percent, the bar and the tale follow. The last tick opens "The End"; reloading the page on the finished day does not.
 
 ## Don'ts
 
