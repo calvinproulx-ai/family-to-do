@@ -1,6 +1,6 @@
 # Family To Do
 
-The household's shared list: top priorities and repeating chores, with a bar that fills as the day gets done.
+The household's shared list: top priorities and repeating chores, in a storybook. Each day is told as a tale, and it ends with "The End" when everything is done.
 
 - The list: https://calvinproulx-ai.github.io/family-to-do/
 - Back to the family home page: https://calvinproulx-ai.github.io/family-hq/
@@ -18,7 +18,7 @@ Open the page on any phone or computer. The list appears by itself: there is not
 - Unchecked priorities carry forward day after day until they are done, marked with the day they came from.
 - A repeating chore that was missed waits as one row, however long it has waited. Tick it and it is caught up, then it comes back on its usual day.
 - "Today", the date, the arrows and the five-day strip move between days.
-- The bar at the top shows how much of the day is done. Every tick throws a few stars.
+- The bar shows how much of the day is done, and the sentence under "Top priorities" tells the day as a tale. Every tick throws a few stars. Tick the last one and the book shows its last page: "The End".
 
 ## Where the list is kept
 
